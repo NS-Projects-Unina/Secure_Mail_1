@@ -1,0 +1,12 @@
+myhostname = mail.attacker.com
+mydomain = attacker.com
+
+inet_interfaces = all
+inet_protocols = all
+
+mynetworks = 0.0.0.0/0
+smtpd_relay_restrictions = permit_mynetworks, reject
+
+smtpd_sasl_auth_enable = no
+
+maillog_file = /var/log/mail.log

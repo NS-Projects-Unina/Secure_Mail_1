@@ -1,0 +1,19 @@
+myhostname = mail.company.com
+mydomain = company.com
+
+mydestination = $myhostname, localhost, $mydomain
+
+inet_interfaces = all
+inet_protocols = all
+
+mailbox_transport = lmtp:unix:private/dovecot-lmtp
+
+mynetworks = 11.3.3.0/24
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_tls_auth_only = no
+
+maillog_file = /var/log/mail.log

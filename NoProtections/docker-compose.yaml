@@ -1,0 +1,142 @@
+services:
+  router:
+    image: alpine:latest
+    stdin_open: true
+    tty: true 
+    container_name: router
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    networks:
+      net-attacker:
+        ipv4_address: 11.1.1.10
+      net-company:
+        ipv4_address: 11.2.2.10
+      net-dns:
+        ipv4_address: 11.3.3.10
+      net-honest:
+        ipv4_address: 11.4.4.10
+
+  attacker:
+    build: ./attacker
+    stdin_open: true
+    tty: true
+    container_name: attacker
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net-attacker:
+        ipv4_address: 11.1.1.2
+    dns:
+      - 11.3.3.2
+    
+  mail-attacker:
+    build: ./mail-attacker
+    stdin_open: true
+    tty: true
+    container_name: mail-attacker
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net-attacker:
+        ipv4_address: 11.1.1.3
+    dns:
+      - 11.3.3.2
+
+  victim:
+    build: ./victim
+    container_name: victim
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8080:80
+    environment:
+      - ROUNDCUBEMAIL_DEFAULT_HOST=mail.company.com
+      - ROUNDCUBEMAIL_DEFAULT_PORT=143
+      - ROUNDCUBEMAIL_SMTP_SERVER=mail.company.com
+      - ROUNDCUBEMAIL_SMTP_PORT=25
+      - ROUNDCUBEMAIL_USERNAME_DOMAIN=company.com
+    networks:
+      net-company:
+        ipv4_address: 11.2.2.2
+    dns:
+      - 11.3.3.2
+  
+  mail-company:
+    build: ./mail-company
+    stdin_open: true
+    tty: true
+    container_name: mail-company
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net-company:
+        ipv4_address: 11.2.2.3
+    dns:
+      - 11.3.3.2
+
+  honest-user:
+    build: ./honest-user
+    container_name: honest-user
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 9090:80
+    environment:
+      - ROUNDCUBEMAIL_DEFAULT_HOST=mail.honest.com
+      - ROUNDCUBEMAIL_DEFAULT_PORT=143
+      - ROUNDCUBEMAIL_SMTP_SERVER=mail.honest.com
+      - ROUNDCUBEMAIL_SMTP_PORT=25
+      - ROUNDCUBEMAIL_USERNAME_DOMAIN=honest.com
+    networks:
+      net-honest:
+        ipv4_address: 11.4.4.2
+    dns:
+      - 11.3.3.2
+
+  mail-honest:
+    build: ./mail-honest
+    stdin_open: true
+    tty: true
+    container_name: mail-honest
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net-honest:
+        ipv4_address: 11.4.4.3
+    dns:
+      - 11.3.3.2
+
+  dns:
+    build: ./dns
+    stdin_open: true
+    tty: true
+    container_name: dns
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net-dns:
+        ipv4_address: 11.3.3.2
+
+networks:
+  net-attacker:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 11.1.1.0/24
+  net-company:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 11.2.2.0/24
+  net-dns:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 11.3.3.0/24
+  net-honest:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 11.4.4.0/24

